@@ -99,8 +99,12 @@ export function CalculatorWorkspace({
 
     if (snapshotId) {
       fetch(`/api/calculations/${encodeURIComponent(snapshotId)}`)
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data: { snapshot?: CalculationSnapshot } | null) => {
+        .then((res) =>
+          res.ok
+            ? (res.json() as Promise<{ snapshot?: CalculationSnapshot }>)
+            : null
+        )
+        .then((data) => {
           if (data?.snapshot && data.snapshot.slug === calculator.slug) {
             const snap = data.snapshot;
             setLoadedSnapshot(snap);
