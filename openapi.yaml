@@ -1,0 +1,124 @@
+https://www.civilconcept.com/openapi: 3.1.0
+info:
+  title: VibeCalc Engineering API
+  version: 1.0.0
+  description: >
+    Backend API for VibeCalc (vibecalc.myalfian.me) providing healthchecks and
+    rate-limited shareable engineering calculation snapshots.
+servers:
+  - url: https://vibecalc.myalfian.me
+    description: Production
+  - url: http://localhost:3000
+    description: Local development
+paths:
+  /api/health:
+    get:
+      summary: Service healthcheck
+      operationId: getHealth
+      responses:
+        "200":
+          description: Healthy service status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, app, version, calculators, timestamp]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  app:
+                    type: string
+                    example: VibeCalc
+                  domain:
+                    type: string
+                    example: vibecalc.myalfian.me
+                  version:
+                    type: string
+                    example: 1.0.0
+                  calculators:
+                    type: integer
+                    example: 23
+                  timestamp:
+                    type: string
+                    format: date-time
+  /api/calculations:
+    get:
+      summary: List recent saved calculation snapshots
+      operationId: listCalculations
+      parameters:
+        - name: slug
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: List of snapshots
+        "429":
+          description: Rate limit exceeded
+    post:
+      summary: Save a deterministic calculation snapshot
+      operationId: createCalculationSnapshot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSnapshotRequest"
+      responses:
+        "201":
+          description: Snapshot created
+        "400":
+          description: Invalid payload or calculation input bounds
+        "404":
+          description: Unknown calculator slug
+        "429":
+          description: Rate limit exceeded
+  /api/calculations/{id}:
+    get:
+      summary: Retrieve a shared calculation snapshot by ID
+      operationId: getCalculationById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Snapshot found
+        "404":
+          description: Snapshot not found
+components:
+  schemas:
+    CreateSnapshotRequest:
+      type: object
+      required: [slug, unitSystem, inputs]
+      properties:
+        slug:
+          type: string
+          example: voltage-drop-1p
+        unitSystem:
+          type: string
+          enum: [SI, Imperial]
+        inputs:
+          type: object
+          additionalProperties:
+            type: number
+          example:
+            voltage: 230
+            current: 20
+            length: 35
+            area: 4
+        note:
+          type: string
+          maxLength: 280

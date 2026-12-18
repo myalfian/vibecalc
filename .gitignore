@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & OpenNext & Wrangler
+.next/
+.open-next/
+.wrangler/
+out/
+build/
+
+# TypeScript & Logs
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment & Local
+.env
+.env*.local
+.DS_Store
+Thumbs.db
