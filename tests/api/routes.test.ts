@@ -17,7 +17,11 @@ describe("VibeCalc API routes", () => {
   it("GET /api/health returns healthy status and 42 calculators", async () => {
     const res = await getHealth();
     expect(res.status).toBe(200);
-    const data = await res.json();
+    const data = (await res.json()) as {
+      status: string;
+      app: string;
+      calculators: number;
+    };
     expect(data.status).toBe("ok");
     expect(data.app).toBe("VibeCalc");
     expect(data.calculators).toBe(42);
@@ -36,7 +40,10 @@ describe("VibeCalc API routes", () => {
 
     const postRes = await createCalculation(req);
     expect(postRes.status).toBe(201);
-    const postData = await postRes.json();
+    const postData = (await postRes.json()) as {
+      snapshot: { id: string; disclaimer: string; slug: string };
+      sharePath: string;
+    };
     expect(postData.snapshot.id).toBeTruthy();
     expect(postData.snapshot.disclaimer).toContain("Engineering Pre-Sizing Disclaimer");
     expect(postData.sharePath).toContain(postData.snapshot.id);
@@ -46,14 +53,16 @@ describe("VibeCalc API routes", () => {
       { params: Promise.resolve({ id: postData.snapshot.id }) }
     );
     expect(getRes.status).toBe(200);
-    const getData = await getRes.json();
+    const getData = (await getRes.json()) as {
+      snapshot: { slug: string };
+    };
     expect(getData.snapshot.slug).toBe("voltage-drop-1p");
 
     const listRes = await listCalculations(
       new Request("http://localhost:3000/api/calculations?limit=10")
     );
     expect(listRes.status).toBe(200);
-    const listData = await listRes.json();
+    const listData = (await listRes.json()) as { count: number };
     expect(listData.count).toBe(1);
   });
 

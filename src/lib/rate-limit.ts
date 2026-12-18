@@ -16,6 +16,7 @@ interface BucketEntry {
  * Swap checkRateLimit implementation for Redis INCR + EXPIRE in multi-instance production.
  */
 const buckets = new Map<string, BucketEntry>();
+const MAX_BUCKETS = 5000;
 
 export function checkRateLimit(
   key: string,
@@ -23,6 +24,15 @@ export function checkRateLimit(
   windowMs = 60_000
 ): RateLimitResult {
   const now = Date.now();
+  if (buckets.size >= MAX_BUCKETS) {
+    for (const [k, entry] of buckets) {
+      if (now >= entry.resetAt) buckets.delete(k);
+    }
+    if (buckets.size >= MAX_BUCKETS) {
+      const oldestKey = buckets.keys().next().value;
+      if (oldestKey !== undefined) buckets.delete(oldestKey);
+    }
+  }
   const existing = buckets.get(key);
 
   if (!existing || now >= existing.resetAt) {
@@ -62,12 +72,15 @@ export function checkRateLimit(
 }
 
 export function getClientKey(request: Request): string {
+  const cfIp = request.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-  return request.headers.get("x-real-ip") ?? "127.0.0.1";
+  return request.headers.get("x-real-ip")?.trim() ?? "127.0.0.1";
 }
 
 export function resetRateLimiter(): void {

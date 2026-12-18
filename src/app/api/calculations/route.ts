@@ -32,7 +32,7 @@ export async function GET(request: Request) {
 
   const items = listSnapshots({
     slug,
-    limit: Number.isFinite(limit) ? limit : 20,
+    limit: Number.isFinite(limit) ? Math.min(100, Math.max(1, limit)) : 20,
   });
 
   return NextResponse.json(
@@ -56,6 +56,14 @@ export async function POST(request: Request) {
         status: 429,
         headers: { "Retry-After": String(rl.retryAfterSeconds) },
       }
+    );
+  }
+
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > 16_384) {
+    return NextResponse.json(
+      { error: "Request payload too large." },
+      { status: 413 }
     );
   }
 
