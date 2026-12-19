@@ -3,8 +3,8 @@ import { CALCULATOR_MODULES, getCalculatorBySlug } from "@/calculators/registry"
 import { convertValue } from "@/calculators/units";
 
 describe("calculator modules", () => {
-  it("registers all 42 expected calculators", () => {
-    expect(CALCULATOR_MODULES).toHaveLength(42);
+  it("registers all 44 expected calculators", () => {
+    expect(CALCULATOR_MODULES).toHaveLength(44);
   });
 
   it.each(CALCULATOR_MODULES.map((m) => [m.slug, m]))(
@@ -204,6 +204,29 @@ describe("calculator modules", () => {
       "SI"
     );
     expect(valveRes.outputs.find((o) => o.key === "pressureDrop")?.siValue).toBeCloseTo(5.33, 1);
+  });
+
+  it("computes standard-time and eoq-inventory accurately", () => {
+    const st = getCalculatorBySlug("standard-time")!;
+    const stRes = st.compute(
+      { observedTime: 2.0, ratingFactorPct: 110, allowancePct: 15 },
+      "SI"
+    );
+    expect(stRes.outputs.find((o) => o.key === "normalTime")?.siValue).toBeCloseTo(2.2, 4);
+    expect(stRes.outputs.find((o) => o.key === "standardTime")?.siValue).toBeCloseTo(2.53, 4);
+
+    const eoq = getCalculatorBySlug("eoq-inventory")!;
+    const eoqRes = eoq.compute(
+      {
+        annualDemand: 10000,
+        orderCost: 200000,
+        holdingCost: 1000,
+        leadTimeDays: 5,
+        safetyStock: 150,
+      },
+      "SI"
+    );
+    expect(eoqRes.outputs.find((o) => o.key === "eoq")?.siValue).toBeCloseTo(2000, 4);
   });
 
   it("computes Terzaghi bearing capacity for undrained clay (phi = 0)", () => {

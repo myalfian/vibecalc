@@ -14,7 +14,7 @@ describe("VibeCalc API routes", () => {
     clearSnapshots();
   });
 
-  it("GET /api/health returns healthy status and 42 calculators", async () => {
+  it("GET /api/health returns healthy status and 44 calculators", async () => {
     const res = await getHealth();
     expect(res.status).toBe(200);
     const data = (await res.json()) as {
@@ -24,7 +24,7 @@ describe("VibeCalc API routes", () => {
     };
     expect(data.status).toBe("ok");
     expect(data.app).toBe("VibeCalc");
-    expect(data.calculators).toBe(42);
+    expect(data.calculators).toBe(44);
   });
 
   it("POST /api/calculations saves snapshot and GET /api/calculations/[id] retrieves it", async () => {

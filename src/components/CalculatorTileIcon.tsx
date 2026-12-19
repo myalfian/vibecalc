@@ -253,6 +253,25 @@ export function CalculatorTileIcon({ slug, category }: CalculatorTileIconProps) 
         </svg>
       );
 
+    case "standard-time":
+      return (
+        <svg viewBox="0 0 80 60" className="h-14 w-20" aria-hidden="true">
+          <circle cx="40" cy="32" r="16" fill="#ECFDF5" stroke="#0B5D41" strokeWidth="1.6" />
+          <rect x="36" y="10" width="8" height="5" rx="1" fill="#475569" />
+          <line x1="40" y1="32" x2="40" y2="21" stroke="#0B5D41" strokeWidth="2" strokeLinecap="round" />
+          <line x1="40" y1="32" x2="49" y2="35" stroke="#D97706" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "eoq-inventory":
+      return (
+        <svg viewBox="0 0 80 60" className="h-14 w-20" aria-hidden="true">
+          <line x1="14" y1="46" x2="66" y2="46" stroke="#475569" strokeWidth="1.4" />
+          <line x1="14" y1="14" x2="14" y2="46" stroke="#475569" strokeWidth="1.4" />
+          <polyline points="16,18 38,40 38,18 62,40" fill="none" stroke="#0B5D41" strokeWidth="2" />
+        </svg>
+      );
+
     default:
       if (category === "electrical") {
         return (

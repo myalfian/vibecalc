@@ -796,6 +796,66 @@ export function MicroDiagram({ diagram }: MicroDiagramProps) {
       );
     }
 
+    case "standard-time": {
+      const ts = num(diagram.metrics["ts"], 2.53);
+      const uph = num(diagram.metrics["unitsPerHour"], 23.7);
+      return (
+        <div className="rounded-xl border border-vc-border bg-vc-bg/60 p-4">
+          <div className="mb-2 flex items-center justify-between text-[11px] text-vc-muted">
+            <span className="uppercase tracking-wider">Stopwatch Time Study</span>
+            <span className="font-mono text-vc-cyan tabular-nums">
+              Ts = {formatEngineeringNumber(ts, 2)} min ({formatEngineeringNumber(uph, 1)}/hr)
+            </span>
+          </div>
+          <svg viewBox="0 0 320 110" className="h-32 w-full" aria-label="Animated standard time stopwatch diagram">
+            <circle cx="160" cy="56" r="34" fill="#ECFDF5" stroke="#0B5D41" strokeWidth="2.2" />
+            <motion.line
+              x1="160"
+              y1="56"
+              x2="160"
+              y2="28"
+              stroke="#0B5D41"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              animate={{ rotate: [0, 360] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              style={{ originX: "160px", originY: "56px" }}
+            />
+            <circle cx="160" cy="56" r="3.5" fill="#D97706" />
+          </svg>
+        </div>
+      );
+    }
+
+    case "eoq-inventory": {
+      const eoq = num(diagram.metrics["eoq"], 2000);
+      const rop = num(diagram.metrics["rop"], 287);
+      return (
+        <div className="rounded-xl border border-vc-border bg-vc-bg/60 p-4">
+          <div className="mb-2 flex items-center justify-between text-[11px] text-vc-muted">
+            <span className="uppercase tracking-wider">EOQ Inventory Sawtooth</span>
+            <span className="font-mono text-vc-cyan tabular-nums">
+              EOQ = {formatEngineeringNumber(eoq, 0)} | ROP = {formatEngineeringNumber(rop, 0)}
+            </span>
+          </div>
+          <svg viewBox="0 0 320 110" className="h-32 w-full" aria-label="Animated EOQ inventory sawtooth diagram">
+            <line x1="28" y1="88" x2="292" y2="88" stroke="#64748B" strokeWidth="1.5" />
+            <line x1="28" y1="16" x2="28" y2="88" stroke="#64748B" strokeWidth="1.5" />
+            <line x1="28" y1="68" x2="292" y2="68" stroke="#D97706" strokeDasharray="4 3" strokeWidth="1.4" />
+            <motion.polyline
+              points="32,24 114,74 114,24 196,74 196,24 278,74"
+              fill="none"
+              stroke="#0B5D41"
+              strokeWidth="2.5"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{ duration: 2.2, repeat: Infinity, repeatDelay: 0.7 }}
+            />
+          </svg>
+        </div>
+      );
+    }
+
     default: {
       // Clean universal engineering telemetry bar for ohms-law, shaft-torque, pump-hydraulic, concrete-mix, converter
       const entries = Object.entries(diagram.metrics).slice(0, 4);

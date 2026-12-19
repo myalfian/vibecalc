@@ -122,10 +122,10 @@ function HomeContent() {
         >
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-vc-emerald">
-              Code-Aligned Engineering Suite · SI ↔ Imperial
+              Engineering Toolkit · SI ↔ Imperial
             </p>
             <h1 className="text-2xl font-bold tracking-tight text-vc-cyan sm:text-3xl">
-              Calculators
+              Field Calculators
             </h1>
           </div>
           <div className="hidden items-center gap-2 text-xs text-vc-muted sm:flex">
@@ -452,13 +452,13 @@ function HomeContent() {
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-vc-cyan">
             <BookOpen className="h-3.5 w-3.5 text-vc-emerald" />
-            Technical Papers &amp; Realistic Posters
+            Field Handbook &amp; Visual Posters
           </span>
           <Link
             href="/guides"
             className="inline-flex items-center gap-1 text-xs font-semibold text-vc-cyan hover:text-vc-emerald"
           >
-            View all {TECHNICAL_ARTICLES.length}
+            Browse all {TECHNICAL_ARTICLES.length}
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -474,6 +474,10 @@ function HomeContent() {
                 <img
                   src={art.posterPath}
                   alt={art.posterAlt}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </div>

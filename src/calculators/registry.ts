@@ -32,6 +32,7 @@ import { threePhasePowerCalculator } from "./modules/electrical/three-phase-powe
 import { voltageDrop1pCalculator } from "./modules/electrical/voltage-drop-1p";
 import { ahuStaticPressureCalculator } from "./modules/mechanical/ahu-static-pressure";
 import { combinedGasLawCalculator } from "./modules/mechanical/combined-gas-law";
+import { eoqInventoryCalculator } from "./modules/mechanical/eoq-inventory";
 import { globeValveLossCalculator } from "./modules/mechanical/globe-valve-loss";
 import { hvacDeltaTCalculator } from "./modules/mechanical/hvac-delta-t";
 import { hvacRoomCfmCalculator } from "./modules/mechanical/hvac-room-cfm";
@@ -40,6 +41,7 @@ import { pumpHydraulicCalculator } from "./modules/mechanical/pump-hydraulic";
 import { reynoldsNumberCalculator } from "./modules/mechanical/reynolds-number";
 import { shaftTorquePowerCalculator } from "./modules/mechanical/shaft-torque-power";
 import { sprinklerHydraulicCalculator } from "./modules/mechanical/sprinkler-hydraulic";
+import { standardTimeCalculator } from "./modules/mechanical/standard-time";
 import type { CalculatorCategory, CalculatorModule } from "./types";
 
 export const CALCULATOR_MODULES: CalculatorModule[] = [
@@ -82,6 +84,8 @@ export const CALCULATOR_MODULES: CalculatorModule[] = [
   hvacRoomCfmCalculator,
   sprinklerHydraulicCalculator,
   globeValveLossCalculator,
+  standardTimeCalculator,
+  eoqInventoryCalculator,
   pressureConverterCalculator,
   flowRateConverterCalculator,
   lengthForceMassConverterCalculator,

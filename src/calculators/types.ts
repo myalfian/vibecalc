@@ -133,6 +133,8 @@ export interface DiagramPayload {
     | "sprinkler-hydraulic"
     | "globe-valve-loss"
     | "civil-physics-bernoulli"
+    | "standard-time"
+    | "eoq-inventory"
     | "converter";
   metrics: Record<string, number | string>;
 }
